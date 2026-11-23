@@ -347,7 +347,12 @@ test("room videos, nothing before the tap: the player frame exists only after pl
   assert.equal(component.split("<iframe").length - 1, 1);
   assert.ok(component.includes('{phase === "playing" && ( <iframe '));
   assert.equal(component.split("walkthroughEmbedUrl(").length - 1, 1);
-  assert.ok(component.includes("function play() { frameLoaded.current = false; setPlayerSrc(walkthroughEmbedUrl(youtubeId, window.location.origin)); setPhase(\"playing\"); track(\"room_video_play\", { room_slug: slug }); }"));
+  assert.ok(component.includes("function play() { frameLoaded.current = false; setPlayerSrc(walkthroughEmbedUrl(youtubeId, window.location.origin)); setPhase(\"playing\"); track(\"room_video_play\", { room_slug: slug }); window.dispatchEvent(new CustomEvent(PLAY_EVENT, { detail: playerId })); }"));
+  // One video at a time (the walkthroughs page has six): play() tells the window, and every other player that is playing
+  // goes back to its poster, which removes its frame and stops its sound. A room page's single player never hears another.
+  assert.ok(component.includes('const PLAY_EVENT = "walkthrough:play";'));
+  assert.ok(component.includes("const playerId = useId();"));
+  assert.ok(component.includes('useEffect(() => { if (phase !== "playing") return; // Another player on this page has started: back to the photo, so two soundtracks never play at once. const onPlay = (event: Event) => { if ((event as CustomEvent<string>).detail === playerId) return; setPhase("poster"); setPlayerSrc(""); }; window.addEventListener(PLAY_EVENT, onPlay); return () => window.removeEventListener(PLAY_EVENT, onPlay); }, [phase, playerId]);'));
   // The poster is a local photo through next/image: no remote thumbnail.
   assert.ok(component.includes('<Image src={posterSrc} alt="" fill sizes={frame.sizes} className="object-cover" />'));
   // The frame: a title, autoplay and full screen allowed, a referrer (YouTube refuses an embed without one). Full

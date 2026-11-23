@@ -134,6 +134,7 @@ export default function WalkthroughsPage() {
                     playLabel={villaVideoPlayLabel(item)}
                     frameTitle={villaVideoFrameTitle(section, item)}
                     note={item.note}
+                    playContext={section.heading}
                   />
                 </div>
               ))}

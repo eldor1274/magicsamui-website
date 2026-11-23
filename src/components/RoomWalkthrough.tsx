@@ -6,9 +6,11 @@
 // moves keyboard focus to it. When the player reports that the video ended, the photo comes back with
 // "Watch again" and "Check dates", so YouTube's end screen does not stay on the page. If the player
 // never reports (lib/roomWalkthrough.ts explains the messages), it simply stays as YouTube leaves it.
-// One frame with a fixed aspect ratio holds every state, so nothing on the page moves.
+// One frame with a fixed aspect ratio holds every state, so nothing on the page moves. On a page with several players
+// (the walkthroughs page) only one plays at a time: pressing play on one puts any other playing one back to its photo,
+// which removes its frame and so stops its sound. Room pages have one player, so nothing changes there.
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import { Play, RotateCcw } from "lucide-react";
 import BookNowButton from "@/components/BookNowButton";
@@ -18,6 +20,9 @@ import { track } from "@/lib/track";
 /** The page greets the player every 250 ms (as YouTube's own client does) until it answers, for 10 seconds at most. */
 const HELLO_EVERY_MS = 250;
 const HELLO_LIMIT = 40;
+
+/** Sent on the window when a player starts, with that player's id: every other playing player goes back to its photo. */
+const PLAY_EVENT = "walkthrough:play";
 
 /**
  * 16:9 for landscape videos; 9:16 for vertical ones, at most 18rem wide, so never taller than 32rem. `sizes` is
@@ -42,9 +47,14 @@ export interface RoomWalkthroughProps {
   frameTitle: string;
   /** A plain line under the player, or none. */
   note?: string;
+  /**
+   * Words only a screen reader hears after the play button's own, so that the buttons of a page with several players
+   * have different names, e.g. the suite on the walkthroughs page. The visible words stay as they are.
+   */
+  playContext?: string;
 }
 
-export default function RoomWalkthrough({ slug, youtubeId, orientation, posterSrc, playLabel, frameTitle, note }: RoomWalkthroughProps) {
+export default function RoomWalkthrough({ slug, youtubeId, orientation, posterSrc, playLabel, frameTitle, note, playContext }: RoomWalkthroughProps) {
   const [phase, setPhase] = useState<"poster" | "playing" | "ended">("poster");
   // Set on the tap: the player must be told this page's origin before it reports its state.
   const [playerSrc, setPlayerSrc] = useState("");
@@ -52,6 +62,7 @@ export default function RoomWalkthrough({ slug, youtubeId, orientation, posterSr
   const againRef = useRef<HTMLButtonElement>(null);
   const frameLoaded = useRef(false);
   const focusAgain = useRef(false);
+  const playerId = useId();
   const frame = FRAME[orientation];
 
   function play() {
@@ -59,7 +70,20 @@ export default function RoomWalkthrough({ slug, youtubeId, orientation, posterSr
     setPlayerSrc(walkthroughEmbedUrl(youtubeId, window.location.origin));
     setPhase("playing");
     track("room_video_play", { room_slug: slug });
+    window.dispatchEvent(new CustomEvent(PLAY_EVENT, { detail: playerId }));
   }
+
+  useEffect(() => {
+    if (phase !== "playing") return;
+    // Another player on this page has started: back to the photo, so two soundtracks never play at once.
+    const onPlay = (event: Event) => {
+      if ((event as CustomEvent<string>).detail === playerId) return;
+      setPhase("poster");
+      setPlayerSrc("");
+    };
+    window.addEventListener(PLAY_EVENT, onPlay);
+    return () => window.removeEventListener(PLAY_EVENT, onPlay);
+  }, [phase, playerId]);
 
   useEffect(() => {
     if (phase === "ended") {
@@ -134,7 +158,10 @@ export default function RoomWalkthrough({ slug, youtubeId, orientation, posterSr
             <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 text-pool shadow-lg transition-colors group-hover:bg-white">
               <Play size={28} fill="currentColor" className="ml-1" aria-hidden="true" />
             </span>
-            <span className="rounded-full bg-black/60 px-4 py-2 text-sm font-medium text-white">{playLabel}</span>
+            <span className="rounded-full bg-black/60 px-4 py-2 text-sm font-medium text-white">
+              {playLabel}
+              {playContext && <span className="sr-only">, {playContext}</span>}
+            </span>
           </button>
         )}
         {phase === "ended" && (

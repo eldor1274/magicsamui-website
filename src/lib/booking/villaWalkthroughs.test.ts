@@ -84,7 +84,7 @@ test("walkthroughs page, the videos: the owner's six, by suite in his order - Su
   for (const none of ["garden-suite", "tuxedo-seaview-unit"]) assert.equal(linked.includes(none), false, none);
 });
 
-test("walkthroughs page, the words: each play button names the video and its length, each frame title the suite and the video", () => {
+test("walkthroughs page, the words: each play button names the video and its length, each frame title the suite and the video, and with the suite a screen reader also hears every play button has a name of its own", () => {
   assert.deepEqual(
     villaWalkthroughs.flatMap((s) => s.videos.map((item) => [villaVideoPlayLabel(item), villaVideoFrameTitle(s, item)])),
     [
@@ -96,6 +96,12 @@ test("walkthroughs page, the words: each play button names the video and its len
       ["Watch the short film (38 sec)", "Tuxedo Villa: short film"],
     ],
   );
+  // The page passes the suite as the player's playContext (screen readers only): the visible words above, then it.
+  assert.ok(flat("src/app/walkthroughs/page.tsx").includes("playContext={section.heading}"));
+  const names = villaWalkthroughs.flatMap((s) => s.videos.map((item) => `${villaVideoPlayLabel(item)}, ${s.heading}`));
+  assert.equal(new Set(names).size, names.length, names.join(" | "));
+  const component = flat("src/components/RoomWalkthrough.tsx");
+  assert.ok(component.includes('{playLabel} {playContext && <span className="sr-only">, {playContext}</span>} </span>'));
 });
 
 test("walkthroughs page, the page: its own canonical and Open Graph, the room pages' lite player for every video, links to each suite's page and the site's Book Now", () => {
@@ -141,7 +147,9 @@ test("homepage hero: a see-through link to /walkthroughs beside the hero text fr
   // The text column keeps the H1's width (36rem) from lg up, and the link follows it in the same flex row, centred.
   const content = '<div className={`relative mx-auto w-full max-w-6xl px-5 pb-16 text-ink sm:text-stone-50 lg:flex lg:items-center${ownEngine ? " md:pb-48" : ""}`}> <div className="lg:w-[36rem] lg:flex-none">';
   assert.equal(home.split(content).length - 1, 1);
-  const link = '<WalkthroughsHeroLink className="mt-5 lg:ml-16 lg:mt-0 lg:shrink-0" />';
+  // Below sm (the phone photo) the line under the buttons is a little closer and smaller: on short phones the hero text
+  // stays clear of the review badge.
+  const link = '<WalkthroughsHeroLink className="mt-3 sm:mt-5 lg:ml-16 lg:mt-0 lg:shrink-0" />';
   assert.equal(home.split("<WalkthroughsHeroLink ").length - 1, 1);
   const order = [
     '<Link href="/rooms" aria-label="View our suites and villas" className="absolute inset-0" />',
@@ -162,7 +170,9 @@ test("homepage hero: a see-through link to /walkthroughs beside the hero text fr
   assert.ok(component.startsWith('"use client";'));
   assert.ok(component.includes('href="/walkthroughs"'));
   assert.ok(component.includes('onClick={() => track("walkthroughs_click", { from_page: "/" })}'));
-  assert.ok(component.includes("Watch the villa walkthroughs"));
+  // "Watch the villa walkthroughs"; below 360px "Watch the walkthroughs", so the WhatsApp button does not cover its end.
+  // (One span holds all the words: the link is a flex row with a gap, which must not land between them.)
+  assert.ok(component.includes('<span> Watch the <span className="max-[359px]:hidden">villa </span>walkthroughs </span> </Link>'));
   assert.ok(component.includes('<Play size={14} fill="currentColor" aria-hidden="true"'));
   const classes = component.match(/className=\{`([^`]*)\$\{className\}`\}/)?.[1].trim().split(" ") ?? [];
   assert.ok(classes.length > 10);
@@ -171,7 +181,9 @@ test("homepage hero: a see-through link to /walkthroughs beside the hero text fr
   assert.ok(classes.filter((c) => /(^|:)bg-/.test(c)).every((c) => /^(sm:)?(hover|focus-visible):bg-(black\/5|white\/10)$/.test(c)), classes.join(" "));
   const allClasses = [...component.matchAll(/className=(?:"([^"]*)"|\{`([^`]*)`\})/g)].map((m) => m[1] ?? m[2]).join(" ");
   assert.doesNotMatch(allClasses, /backdrop|blur|(^|\s)(sm:)?shadow-|bg-pool/, "no blur, no box shadow, no fill");
-  for (const c of ["relative", "z-10", "border", "border-ink/30", "sm:border-white/60", "sm:text-white", "sm:[text-shadow:0_1px_3px_rgb(0_0_0/0.6)]", "sm:hover:bg-white/10", "focus-visible:outline-2", "sm:focus-visible:outline-white"]) {
+  for (const c of ["relative", "z-10", "border", "border-ink/30", "px-4", "py-2", "text-[13px]", "sm:border-white/60", "sm:px-5", "sm:py-2.5", "sm:text-sm", "sm:text-white", "sm:[text-shadow:0_1px_4px_rgb(0_0_0/0.8)]", "sm:hover:bg-white/10", "focus-visible:outline-2", "sm:focus-visible:outline-white"]) {
     assert.ok(classes.includes(c), c);
   }
+  // The play icon's shadow matches the words' (the still photo is lighter than the video at short desktop heights).
+  assert.ok(component.includes('className="sm:drop-shadow-[0_1px_3px_rgb(0_0_0/0.8)]"'));
 });

@@ -222,7 +222,7 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <WalkthroughsHeroLink className="mt-5 lg:ml-16 lg:mt-0 lg:shrink-0" />
+          <WalkthroughsHeroLink className="mt-3 sm:mt-5 lg:ml-16 lg:mt-0 lg:shrink-0" />
         </div>
       </section>
 
