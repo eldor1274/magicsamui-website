@@ -25,13 +25,15 @@ const VERIFIED_HERE = {
   "u4vcUKJkJJU": { title: "Honeymoon suite 360 Koh samui infinity pool", seconds: 182, publishedAt: "2024-01-04T02:03:24-08:00", utc: "2024-01-04T10:03:24.000Z" },
 } as const;
 
-test("walkthroughs page, the videos: the owner's six, by suite in his order - Sunrise (trailer + more detailed tour), Honeymoon (360 film + more detailed tour), Magic Seaview 1 and 2 Bedroom (one video), Tuxedo - with verified facts and a poster of that suite", () => {
+test("walkthroughs page, the videos: the owner's six plus Garden Suite and the 3 Bedroom Island View (added at his yes), by suite - Sunrise (trailer + more detailed tour), Honeymoon (short 360 film + more detailed tour), Garden Suite, Magic Seaview 1 and 2 Bedroom (one video), Island View 3 Bedroom, Tuxedo - with verified facts and a poster of that suite", () => {
   assert.deepEqual(
     villaWalkthroughs.map((s) => [s.id, s.heading, s.roomSlugs, s.videos.map((v) => [v.video.youtubeId, v.label])]),
     [
       ["sunrise-suite", "Sunrise Suite", ["sunrise-suite"], [["Ew95XqH-AUw", "Trailer"], ["7gcmxReyjqQ", "More detailed tour"]]],
-      ["honeymoon-suite", "Honeymoon Suite", ["honeymoon-suite"], [["u4vcUKJkJJU", "360 film"], ["Ma3iIt7-J1M", "More detailed tour"]]],
+      ["honeymoon-suite", "Honeymoon Suite", ["honeymoon-suite"], [["u4vcUKJkJJU", "Short 360 film"], ["Ma3iIt7-J1M", "More detailed tour"]]],
+      ["garden-suite", "Garden Suite", ["garden-suite"], [["kDUfQD9iVrk", "Walkthrough"]]],
       ["magic-seaview", "Magic Seaview Suite, 1 & 2 Bedroom", ["seaview-suite", "seaview-2br"], [["8ewc0MfuakA", "Walkthrough"]]],
+      ["island-view-3br", "Island View Villa, 3 Bedroom", ["island-view-3br"], [["xL2DOyiwsi4", "Short film"]]],
       ["tuxedo", "Tuxedo Villa", ["tuxedo"], [["Uzr1_yQuSJE", "Short film"]]],
     ],
   );
@@ -43,7 +45,7 @@ test("walkthroughs page, the videos: the owner's six, by suite in his order - Su
   for (const { section, item } of items) {
     const { video } = item;
     assert.ok(isYouTubeId(video.youtubeId), video.youtubeId);
-    assert.equal(video.orientation, "landscape", `${video.youtubeId}: 16:9, as YouTube gives all six`);
+    assert.equal(video.orientation, "landscape", `${video.youtubeId}: 16:9, as YouTube gives all eight`);
     const fact = VERIFIED_HERE[video.youtubeId as keyof typeof VERIFIED_HERE];
     if (fact) {
       // Only on this page: the facts as verified, and no room page shows it.
@@ -81,7 +83,7 @@ test("walkthroughs page, the videos: the owner's six, by suite in his order - Su
   assert.deepEqual(["seaview-suite", "seaview-2br"].map((slug) => [getRoomBySlug(slug)!.bedrooms, getRoomBySlug(slug)!.bathrooms]), [[1, 1], [2, 2]]);
   // No video was made up for the suites the owner listed none for.
   const linked = villaWalkthroughs.flatMap((s) => s.roomSlugs);
-  for (const none of ["garden-suite", "tuxedo-seaview-unit"]) assert.equal(linked.includes(none), false, none);
+  for (const none of ["tuxedo-seaview-unit"]) assert.equal(linked.includes(none), false, none);
 });
 
 test("walkthroughs page, the words: each play button names the video and its length, each frame title the suite and the video, and with the suite a screen reader also hears every play button has a name of its own", () => {
@@ -90,9 +92,11 @@ test("walkthroughs page, the words: each play button names the video and its len
     [
       ["Watch the trailer (50 sec)", "Sunrise Suite: trailer"],
       ["Watch the more detailed tour (3 min)", "Sunrise Suite: more detailed tour"],
-      ["Watch the 360 film (3 min)", "Honeymoon Suite: 360 film"],
+      ["Watch the short 360 film (3 min)", "Honeymoon Suite: short 360 film"],
       ["Watch the more detailed tour (3 min)", "Honeymoon Suite: more detailed tour"],
+      ["Watch the walkthrough (2 min)", "Garden Suite: walkthrough"],
       ["Watch the walkthrough (5 min)", "Magic Seaview Suite, 1 & 2 Bedroom: walkthrough"],
+      ["Watch the short film (25 sec)", "Island View Villa, 3 Bedroom: short film"],
       ["Watch the short film (38 sec)", "Tuxedo Villa: short film"],
     ],
   );

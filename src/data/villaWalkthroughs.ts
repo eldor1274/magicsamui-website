@@ -6,8 +6,9 @@
 // their facts). The two others - the Sunrise trailer and the Honeymoon 360 film - were read from YouTube's public
 // pages on 23 Nov 2026 the same way: the title, the length, the publish time, 16:9, public and embeddable. Never
 // add a video from memory, and keep src/lib/booking/villaWalkthroughs.test.ts in step (it holds a second copy of
-// these facts on purpose). Single videos only - never a channel or a playlist. Garden Suite and the Tuxedo Seaview
-// Unit have no video on this page: the owner listed none for them.
+// these facts on purpose). Single videos only - never a channel or a playlist. Garden Suite and the 3 Bedroom Island
+// View villa were added the same day at the owner's yes (the room pages' own videos). The Tuxedo Seaview Unit has no
+// video: the owner listed none for it.
 //
 // Relative .ts imports and erasable TypeScript only, so node --test can load this file (as data/roomWalkthroughs.ts).
 
@@ -46,8 +47,8 @@ const sunriseTrailer: RoomWalkthrough = {
 
 /**
  * Honeymoon Suite, the owner's "film 360": "Honeymoon suite 360 Koh samui infinity pool" (3 min, no chapter list).
- * A flat 16:9 video (YouTube lists it as rectangular, not as a 360-degree one you can turn), so the page calls it a
- * "360 film", as its title does, and promises nothing to drag around.
+ * A flat 16:9 video (YouTube lists it as rectangular, not as a 360-degree one you can turn). The owner chose the
+ * label "Short 360 film" (23 Nov 2026); it promises nothing to drag around.
  */
 const honeymoon360: RoomWalkthrough = {
   youtubeId: "u4vcUKJkJJU",
@@ -74,9 +75,15 @@ export const villaWalkthroughs: VillaWalkthroughSection[] = [
     heading: "Honeymoon Suite",
     roomSlugs: ["honeymoon-suite"],
     videos: [
-      { video: honeymoon360, label: "360 film" },
+      { video: honeymoon360, label: "Short 360 film" },
       { video: roomWalkthroughs["honeymoon-suite"], label: "More detailed tour" },
     ],
+  },
+  {
+    id: "garden-suite",
+    heading: "Garden Suite",
+    roomSlugs: ["garden-suite"],
+    videos: [{ video: roomWalkthroughs["garden-suite"], label: "Walkthrough" }],
   },
   {
     id: "magic-seaview",
@@ -91,6 +98,12 @@ export const villaWalkthroughs: VillaWalkthroughSection[] = [
         note: "One video for both: from 3:00 it shows the 2nd floor (work area, bedroom and bathroom), which only the 2 Bedroom booking includes.",
       },
     ],
+  },
+  {
+    id: "island-view-3br",
+    heading: "Island View Villa, 3 Bedroom",
+    roomSlugs: ["island-view-3br"],
+    videos: [{ video: roomWalkthroughs["island-view-3br"], label: "Short film" }],
   },
   {
     id: "tuxedo",

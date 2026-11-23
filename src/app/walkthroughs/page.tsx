@@ -15,7 +15,7 @@ import { isBookableSlug } from "@/lib/booking/catalogue";
 
 const TITLE = "Villa Walkthrough Videos | Magic Suites & Villas";
 const DESCRIPTION =
-  "Video walkthroughs of the Sunrise Suite, the Honeymoon Suite, the Magic Seaview 1 and 2 Bedroom suites and the Tuxedo villa in Koh Samui, to watch before you book.";
+  "Video walkthroughs of our Koh Samui suites and villas: Sunrise, Honeymoon, Garden, Magic Seaview 1 and 2 Bedroom, the 3 Bedroom Island View and the Tuxedo villa. Watch before you book.";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/walkthroughs" },
