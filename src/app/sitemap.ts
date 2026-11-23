@@ -8,10 +8,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // /booking and /points are real, indexable, guest-facing pages that llms.txt
   // already points crawlers at — only /points/admin is disallowed in robots.ts.
+  // /walkthroughs (the villa videos) is in no menu by the owner's choice: the
+  // homepage hero links it, and this list lets search engines find it.
   const staticRoutes = [
     "",
     "/booking",
     "/rooms",
+    "/walkthroughs",
     "/rentals",
     "/points",
     "/guide",

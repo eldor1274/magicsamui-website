@@ -11,10 +11,11 @@ export const metadata: Metadata = {
 
 /**
  * The day the policy was last revised: one date for every payment setup since the sentence on the room videos'
- * YouTube player, which every setup shows. Until then the date followed the wording shown: 15 August 2026,
+ * YouTube player (17 November 2026), which every setup shows; revised on 23 November 2026 when that sentence
+ * also named the villa walkthroughs page. Until then the date followed the wording shown: 15 August 2026,
  * 5 October 2026 with the Stripe wording, 24 October 2026 with the Beam wording (Beam design S5.4).
  */
-const UPDATED = "17 November 2026";
+const UPDATED = "23 November 2026";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -228,10 +229,11 @@ export default function PrivacyPage() {
           widget from 12Go, which may set its own cookies.
         </p>
         <p>
-          Some room pages include a video hosted by YouTube (a Google service):
-          the player uses YouTube&apos;s privacy-enhanced mode and is loaded
-          only when you press play, after which YouTube receives your IP address
-          and may store data on your device.
+          Some room pages and our villa walkthroughs page include videos hosted
+          by YouTube (a Google service): the player uses YouTube&apos;s
+          privacy-enhanced mode and is loaded only when you press play, after
+          which YouTube receives your IP address and may store data on your
+          device.
         </p>
         <p>
           You can block or delete cookies in your browser settings. Doing so may

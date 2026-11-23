@@ -184,7 +184,7 @@ const BEAM_SUPPORT_CODE =
  * The policy's date: one for every provider set since the sentence on the room videos' player (the last test below),
  * which every set shows. Before it: 15 August 2026, 5 October 2026 with the Stripe wording, 24 October 2026 with Beam's.
  */
-const PRIVACY_UPDATED = "Last updated: 17 November 2026";
+const PRIVACY_UPDATED = "Last updated: 23 November 2026";
 
 /* ---------------------------------- tests ---------------------------------- */
 
@@ -393,9 +393,12 @@ test("previewHeadline: the Beam lines per writer and the live line; the Stripe a
   assert.equal(previewHeadline({ paymentMode: "demo", dataSource: "demo" }), "demo mode: availability and prices are simulated, no real payment is taken.");
 });
 
-/** The room videos' player (owner, 16 Nov 2026): one sentence, in every provider set, right after the 12Go one. */
+/**
+ * The room videos' player (owner, 16 Nov 2026): one sentence, in every provider set, right after the 12Go one. Since
+ * 23 Nov 2026 it also names the villa walkthroughs page (/walkthroughs), which uses the same player.
+ */
 const YOUTUBE_PLAYER =
-  "Some room pages include a video hosted by YouTube (a Google service): the player uses YouTube's privacy-enhanced mode and is loaded only when you press play, after which YouTube receives your IP address and may store data on your device.";
+  "Some room pages and our villa walkthroughs page include videos hosted by YouTube (a Google service): the player uses YouTube's privacy-enhanced mode and is loaded only when you press play, after which YouTube receives your IP address and may store data on your device.";
 
 test("privacy, the room videos: every provider set names the YouTube player in one sentence after the 12Go embed (privacy-enhanced mode, loaded only on play), and nowhere else, under the one date of that revision", async () => {
   const { Privacy } = await loadPages();

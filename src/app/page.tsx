@@ -20,6 +20,7 @@ import HomeSearch from "@/components/HomeSearchLazy";
 import { getPublicBookingConfig, resolveBookingEngine } from "@/lib/booking/config";
 import { promoInputOffered } from "@/lib/booking/quote";
 import DesktopVideo from "@/components/DesktopVideo";
+import WalkthroughsHeroLink from "@/components/WalkthroughsHeroLink";
 import ReviewsSection from "@/components/ReviewsSection";
 import RoomCard from "@/components/RoomCard";
 import { getRoomBySlug, rooms, type Room } from "@/data/rooms";
@@ -196,26 +197,32 @@ export default function Home() {
           <Star size={12} className="text-sand" fill="currentColor" strokeWidth={0} />
           {reviewStats.booking.score} Booking.com · {reviewStats.airbnb.score} Airbnb
         </a>
-        <div className={`relative mx-auto w-full max-w-6xl px-5 pb-16 text-ink sm:text-stone-50${ownEngine ? " md:pb-48" : ""}`}>
-          <p className="text-base font-semibold uppercase tracking-[0.3em] text-ink sm:text-stone-100/90">
-            Koh Samui, Thailand
-          </p>
-          <h1 className="mt-4 max-w-xl font-serif text-4xl leading-tight sm:text-5xl">
-            Magic Private Pool Villas
-          </h1>
-          <p className="mt-4 max-w-lg text-ink-soft sm:text-stone-100/90">
-            2 villas, 5 private suites — most with their own pool, on a hillside
-            overlooking the gulf of Thailand, just 5 minutes from the beach.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <BookNowButton />
-            <Link
-              href="/rooms"
-              className="inline-flex items-center gap-2 rounded-full border border-ink/30 px-6 py-3 text-sm font-medium text-ink transition-colors hover:bg-black/5 sm:border-stone-100/60 sm:text-stone-50 sm:hover:bg-white/10"
-            >
-              View Suites &amp; Villas <ArrowRight size={16} />
-            </Link>
+        {/* From lg up the walkthroughs link sits beside the text column (36rem, the H1's width), centred on it: over the
+            hero video, clear of the text, the buttons, the review badge and the search bar below. Narrower, it is the
+            line under the buttons. */}
+        <div className={`relative mx-auto w-full max-w-6xl px-5 pb-16 text-ink sm:text-stone-50 lg:flex lg:items-center${ownEngine ? " md:pb-48" : ""}`}>
+          <div className="lg:w-[36rem] lg:flex-none">
+            <p className="text-base font-semibold uppercase tracking-[0.3em] text-ink sm:text-stone-100/90">
+              Koh Samui, Thailand
+            </p>
+            <h1 className="mt-4 max-w-xl font-serif text-4xl leading-tight sm:text-5xl">
+              Magic Private Pool Villas
+            </h1>
+            <p className="mt-4 max-w-lg text-ink-soft sm:text-stone-100/90">
+              2 villas, 5 private suites — most with their own pool, on a hillside
+              overlooking the gulf of Thailand, just 5 minutes from the beach.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <BookNowButton />
+              <Link
+                href="/rooms"
+                className="inline-flex items-center gap-2 rounded-full border border-ink/30 px-6 py-3 text-sm font-medium text-ink transition-colors hover:bg-black/5 sm:border-stone-100/60 sm:text-stone-50 sm:hover:bg-white/10"
+              >
+                View Suites &amp; Villas <ArrowRight size={16} />
+              </Link>
+            </div>
           </div>
+          <WalkthroughsHeroLink className="mt-5 lg:ml-16 lg:mt-0 lg:shrink-0" />
         </div>
       </section>
 
