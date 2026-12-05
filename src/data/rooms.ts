@@ -429,7 +429,7 @@ export const rooms: Room[] = [
     name: "Magic Seaview Jet Plunge Pool Private Suite 2BR",
     shortName: "Magic Seaview 2 Bedroom",
     priceThb: 6000,
-    area: { sqm: 200, sqft: 2100 },
+    area: { sqm: 150, sqft: 1615 },
     bedrooms: 2,
     guests: 4,
     bathrooms: 2,
