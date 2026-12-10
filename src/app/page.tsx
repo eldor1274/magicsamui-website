@@ -413,7 +413,7 @@ export default function Home() {
       <section className="relative flex min-h-[320px] items-center justify-center overflow-hidden">
         <Image
           src="/images/tuxedo/DMZ_3612-1.jpg"
-          alt="Private pool villa at dusk"
+          alt="Tuxedo villa exterior with private pool"
           fill
           quality={60}
           sizes="100vw"
