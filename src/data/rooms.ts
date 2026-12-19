@@ -542,6 +542,7 @@ export const rooms: Room[] = [
     heroImage: { src: "/images/sunrise-suite/card-face.jpg", alt: "Sunrise suite balcony with panoramic sea view" },
     gallery: [
       { src: "/images/sunrise-suite/card-face.jpg", alt: "Sunrise suite balcony with panoramic sea view" },
+      { src: "/images/sunrise-suite/indoor-jet-plunge-pool.jpg", alt: "Sunrise suite indoor jet plunge pool, with plants and a smart TV" },
       { src: "/images/sunrise-suite/suite-view.jpg", alt: "Sunrise suite bedroom with workspace" },
       { src: "/images/sunrise-suite/bathroom.jpg", alt: "Sunrise suite bathroom with rain shower" },
       { src: "/images/sunrise-suite/suite-1.jpg", alt: "Sunrise suite interior" },
