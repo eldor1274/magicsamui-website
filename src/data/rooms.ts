@@ -28,6 +28,8 @@ export interface Room {
   guestAccess?: string[];
   notes?: string[];
   heroImage: RoomImage;
+  /** The photo shown when the room's link is shared (WhatsApp, Facebook): 1200 x 630, under 300 KB. Falls back to heroImage. */
+  shareImage?: RoomImage;
   cardVideo?: string;
   gallery: RoomImage[];
 }
@@ -540,6 +542,7 @@ export const rooms: Room[] = [
       FREE_TRANSFER_NOTE,
     ],
     heroImage: { src: "/images/sunrise-suite/card-face.jpg", alt: "Sunrise suite balcony with panoramic sea view" },
+    shareImage: { src: "/images/sunrise-suite/share.jpg", alt: "Sunrise suite indoor jet plunge pool, with plants and a smart TV" },
     gallery: [
       { src: "/images/sunrise-suite/card-face.jpg", alt: "Sunrise suite balcony with panoramic sea view" },
       { src: "/images/sunrise-suite/indoor-jet-plunge-pool.jpg", alt: "Sunrise suite indoor jet plunge pool, with plants and a smart TV" },

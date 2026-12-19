@@ -24,6 +24,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const room = getRoomBySlug(slug);
   if (!room) return {};
+  const shareImage = room.shareImage ?? room.heroImage;
   return {
     title: `${room.name} | Magic Suites & Villas`,
     description: room.summary,
@@ -31,7 +32,7 @@ export async function generateMetadata({
     openGraph: {
       title: `${room.name} | Magic Suites & Villas`,
       description: room.summary,
-      images: [{ url: room.heroImage.src, width: 1200, height: 630, alt: room.heroImage.alt }],
+      images: [{ url: shareImage.src, width: 1200, height: 630, alt: shareImage.alt }],
     },
   };
 }
